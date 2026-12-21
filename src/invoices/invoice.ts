@@ -17,4 +17,6 @@ export interface Invoice {
   status: PaymentStatus;
   /** @deprecated use `status` */
   isPaid: boolean;
+  /** Paid within 7 days of the issue date. */
+  paidEarly?: boolean;
 }
