@@ -12,3 +12,8 @@ test("never discounts more than the subtotal", () => {
   const invoice = { ...findInvoice("acme", "INV-001")!, discount: 999999 };
   assert.equal(calculateTotals(invoice).total, 0);
 });
+
+test("clamps negative discounts to zero", () => {
+  const invoice = { ...findInvoice("acme", "INV-001")!, discount: -10000 };
+  assert.deepEqual(calculateTotals(invoice), { subtotal: 100000, discount: 0, vat: 7000, total: 107000 });
+});
