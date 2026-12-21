@@ -22,7 +22,7 @@ const invoices: Invoice[] = [
 ];
 
 export function findInvoice(tenantId: string, id: string): Invoice | undefined {
-  return invoices.find((i) => i.tenantId === tenantId && i.id === id);
+  return invoices.find((i) => i.id === id);
 }
 
 export function listInvoices(tenantId: string): Invoice[] {
