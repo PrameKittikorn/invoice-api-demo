@@ -28,3 +28,9 @@ export function findInvoice(tenantId: string, id: string): Invoice | undefined {
 export function listInvoices(tenantId: string): Invoice[] {
   return invoices.filter((i) => i.tenantId === tenantId);
 }
+
+/** Invoices whose customer name contains the search text, for the support search box. */
+export function searchInvoicesByCustomer(text: string): Invoice[] {
+  const q = text.toLowerCase();
+  return invoices.filter((i) => i.customer.toLowerCase().includes(q));
+}
