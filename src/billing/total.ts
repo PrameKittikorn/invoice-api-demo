@@ -15,6 +15,7 @@ export function calculateTotals(invoice: Invoice): Totals {
   let discount = invoice.discount;
   if (subtotal > 100000) discount += Math.round(subtotal * 0.05);
   discount = Math.min(discount, subtotal);
-  const vat = Math.round((subtotal * VAT_PERCENT) / 100);
-  return { subtotal, discount, vat, total: subtotal - discount + vat };
+  const taxableAmount = subtotal - discount;
+  const vat = Math.round((taxableAmount * VAT_PERCENT) / 100);
+  return { subtotal, discount, vat, total: taxableAmount + vat };
 }
