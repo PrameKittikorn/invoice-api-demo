@@ -28,3 +28,8 @@ export function findInvoice(tenantId: string, id: string): Invoice | undefined {
 export function listInvoices(tenantId: string): Invoice[] {
   return invoices.filter((i) => i.tenantId === tenantId);
 }
+
+/** Unpaid invoices, for the payment reminder job. */
+export function listUnpaidInvoices(): Invoice[] {
+  return invoices.filter((i) => i.status === "unpaid");
+}
