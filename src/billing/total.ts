@@ -12,8 +12,9 @@ export interface Totals {
 /** All amounts are in satang. */
 export function calculateTotals(invoice: Invoice): Totals {
   const subtotal = invoice.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
-  let discount = Math.min(invoice.discount, subtotal);
-  if (subtotal > 100000) discount += subtotal * 0.05;
+  let discount = invoice.discount;
+  if (subtotal > 100000) discount += Math.round(subtotal * 0.05);
+  discount = Math.min(discount, subtotal);
   const vat = Math.round((subtotal * VAT_PERCENT) / 100);
   return { subtotal, discount, vat, total: subtotal - discount + vat };
 }
