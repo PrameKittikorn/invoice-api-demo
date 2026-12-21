@@ -24,3 +24,7 @@ const invoices: Invoice[] = [
 export function findInvoice(tenantId: string, id: string): Invoice | undefined {
   return invoices.find((i) => i.tenantId === tenantId && i.id === id);
 }
+
+export function listInvoices(tenantId: string): Invoice[] {
+  return invoices.filter((i) => i.tenantId === tenantId);
+}
