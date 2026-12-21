@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findInvoice, listInvoices } from "../src/invoices/repository";
+import { findInvoice, listInvoices, listUnpaidInvoices } from "../src/invoices/repository";
 
 test("keeps tenants separate", () => {
   assert.equal(findInvoice("acme", "INV-001")?.customer, "Somchai");
@@ -11,4 +11,8 @@ test("keeps tenants separate", () => {
 test("lists only the tenant's own invoices", () => {
   assert.deepEqual(listInvoices("acme").map((i) => i.customer), ["Somchai"]);
   assert.deepEqual(listInvoices("other"), []);
+});
+
+test("lists unpaid invoices for reminders", () => {
+  assert.deepEqual(listUnpaidInvoices().map((i) => i.customer), ["Suda"]);
 });
