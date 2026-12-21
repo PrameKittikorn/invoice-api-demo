@@ -14,3 +14,5 @@ A small multi-tenant invoice API written in TypeScript.
 npm ci
 npm test
 ```
+
+See [docs/getting-started.md](docs/getting-started.md) to run the server locally.
