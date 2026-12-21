@@ -1,4 +1,4 @@
-export type PaymentStatus = "unpaid" | "paid" | "refunded";
+export type PaymentStatus = "unpaid" | "settled" | "refunded";
 
 export interface LineItem {
   description: string;

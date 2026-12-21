@@ -7,7 +7,7 @@ const invoices: Invoice[] = [
     customer: "Somchai",
     items: [{ description: "Hosting", quantity: 2, unitPrice: 50000 }],
     discount: 10000,
-    status: "paid",
+    status: "settled",
     isPaid: true,
   },
   {
